@@ -1,0 +1,17 @@
+{
+  "name": "happybuddy",
+  "version": "0.1.0",
+  "description": "Claude Code to serial Hardware Buddy bridge",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "install:claude-hooks": "node src/hooks/install.js",
+    "mock-device": "node scripts/mock-device.js"
+  },
+  "dependencies": {
+    "@serialport/parser-readline": "^12.0.0",
+    "serialport": "^12.0.0"
+  }
+}
