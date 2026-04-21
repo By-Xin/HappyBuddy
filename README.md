@@ -37,7 +37,7 @@ A Windows tray-style Python companion now lives under `companion/` for the Teleg
 Local development entrypoints:
 
 ```bash
-python -m pip install -r companion/requirements.txt
+npm run companion:bootstrap
 npm run companion:compile
 npm run companion:start
 ```
@@ -47,6 +47,8 @@ Settings-only window:
 ```bash
 npm run companion:settings
 ```
+
+For PC-only development before hardware is available, set the companion transport to `mock` in the settings window. In `mock` mode, `Send Test` and Telegram delivery succeed locally without opening serial or BLE devices.
 
 ## Environment variables
 

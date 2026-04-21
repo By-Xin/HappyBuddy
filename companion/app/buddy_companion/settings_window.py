@@ -48,7 +48,7 @@ class SettingsWindow:
         for row, (label, key) in enumerate(labels):
             ttk.Label(frame, text=label).grid(row=row, column=0, sticky="w", pady=4)
             if key == "transport":
-                widget = ttk.Combobox(frame, textvariable=fields[key], values=["serial", "ble"], state="readonly")
+                widget = ttk.Combobox(frame, textvariable=fields[key], values=["serial", "ble", "mock"], state="readonly")
             else:
                 widget = ttk.Entry(frame, textvariable=fields[key], width=40)
             widget.grid(row=row, column=1, sticky="ew", pady=4)

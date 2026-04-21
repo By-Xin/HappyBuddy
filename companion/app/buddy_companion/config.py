@@ -24,8 +24,8 @@ class AppConfig:
 
 
 def validate_config(config: AppConfig) -> AppConfig:
-    if config.transport not in {"serial", "ble"}:
-        raise ValueError("transport must be serial or ble")
+    if config.transport not in {"serial", "ble", "mock"}:
+        raise ValueError("transport must be serial, ble, or mock")
     if config.serial_baud <= 0:
         raise ValueError("serial baud must be positive")
     if config.poll_interval_seconds <= 0:

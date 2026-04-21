@@ -91,6 +91,13 @@ class TelegramBridge:
                     self._state_store.update(telegram_offset=self._runtime_state.telegram_offset)
                     self._handle_update(config, update)
             except Exception as exc:
+                if getattr(exc, "response", None) is not None and exc.response.status_code == 409:
+                    message = "Telegram polling conflict: another getUpdates client is active"
+                    self._logger.warning(message)
+                    self._set_status(telegram_ok=False, last_error=message)
+                    self._state_store.update(last_error=message)
+                    self._sleep_or_reload(5)
+                    continue
                 self._logger.exception("Telegram polling failed")
                 self._set_status(telegram_ok=False, last_error=str(exc))
                 self._state_store.update(last_error=str(exc))

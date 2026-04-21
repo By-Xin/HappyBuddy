@@ -91,6 +91,17 @@ class SerialTransport:
                     pass
 
 
+class MockTransport:
+    def __init__(self, config: AppConfig):
+        self.config = config
+
+    def send_message(self, title: str, text: str) -> TransportResult:
+        summary = f"mock delivery {title[:24]}"
+        if text:
+            summary = f"{summary}: {text[:40]}"
+        return TransportResult(True, summary)
+
+
 class BleTransport:
     def __init__(self, config: AppConfig):
         self.config = config
@@ -157,6 +168,8 @@ class DeviceStatusClient:
 
 
 def build_transport(config: AppConfig) -> DeviceTransport:
+    if config.transport == "mock":
+        return MockTransport(config)
     if config.transport == "ble":
         return BleTransport(config)
     return SerialTransport(config)
