@@ -1,14 +1,18 @@
 # PyInstaller spec for the Buddy Companion tray app.
 
+from pathlib import Path
+
 from PyInstaller.utils.hooks import collect_submodules
+
+SPEC_DIR = Path(SPEC).resolve().parent
+APP_DIR = SPEC_DIR.parent / 'app'
 
 hiddenimports = collect_submodules('pystray') + collect_submodules('PIL')
 
 
 a = Analysis(
-    ['../app/run_companion.py'],
-    pathex=['../app'],
-    argv_emulation=False,
+    [str(APP_DIR / 'run_companion.py')],
+    pathex=[str(APP_DIR)],
     binaries=[],
     datas=[],
     hiddenimports=hiddenimports,
