@@ -1,0 +1,6 @@
+bleak>=0.22
+packaging>=24.0
+Pillow>=10.0
+pyserial>=3.5
+pystray>=0.19
+requests>=2.31

@@ -30,6 +30,24 @@ npm run install:claude-hooks
 npm start
 ```
 
+## Companion MVP
+
+A Windows tray-style Python companion now lives under `companion/` for the Telegram -> PC -> device message bridge MVP.
+
+Local development entrypoints:
+
+```bash
+python -m pip install -r companion/requirements.txt
+npm run companion:compile
+npm run companion:start
+```
+
+Settings-only window:
+
+```bash
+npm run companion:settings
+```
+
 ## Environment variables
 
 - `HAPPYBUDDY_SERIAL_PORT` — force a serial port path
