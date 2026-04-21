@@ -39,7 +39,7 @@ class BuddyCompanionApp:
         self._update_checker = UpdateChecker(self._state_store)
         self._settings_process: subprocess.Popen | None = None
         self._app_script = Path(sys.argv[0]).resolve().with_name("run_companion.py")
-        self._settings_script = self._app_script.with_name("run_settings.py")
+        self._settings_args = [sys.executable, str(self._app_script), "--settings"]
         self._icon = pystray.Icon("buddy-companion", self._make_icon(), "Buddy Companion", self._build_menu())
         self._watcher = threading.Thread(target=self._watch_config_loop, name="config-watcher", daemon=True)
         self._stopping = False
@@ -106,7 +106,7 @@ class BuddyCompanionApp:
     def _open_settings(self, icon=None, item=None) -> None:
         if self._settings_process and self._settings_process.poll() is None:
             return
-        self._settings_process = subprocess.Popen([sys.executable, str(self._settings_script)])
+        self._settings_process = subprocess.Popen(self._settings_args)
 
     def _send_test_message(self, icon=None, item=None) -> None:
         result = DeviceStatusClient(self._config).send_test_status_ping()

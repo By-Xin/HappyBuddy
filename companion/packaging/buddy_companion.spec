@@ -8,6 +8,7 @@ hiddenimports = collect_submodules('pystray') + collect_submodules('PIL')
 a = Analysis(
     ['../app/run_companion.py'],
     pathex=['../app'],
+    argv_emulation=False,
     binaries=[],
     datas=[],
     hiddenimports=hiddenimports,

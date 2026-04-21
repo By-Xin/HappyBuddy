@@ -1,5 +1,5 @@
-from buddy_companion.settings_window import main
+from buddy_companion.main import main
 
 
 if __name__ == "__main__":
-    main()
+    main(["--settings"])
