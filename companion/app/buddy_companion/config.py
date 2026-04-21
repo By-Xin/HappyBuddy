@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 APP_DIR = Path.home() / "AppData" / "Roaming" / "BuddyCompanion"
 CONFIG_PATH = APP_DIR / "config.json"
 LOG_PATH = APP_DIR / "buddy-companion.log"
+DEFAULT_UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/By-Xin/HappyBuddy/main/companion/updates.json"
 
 
 @dataclass
@@ -35,6 +36,10 @@ def validate_config(config: AppConfig) -> AppConfig:
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise ValueError("manifest URL must be a valid http or https URL")
     return config
+
+
+def get_update_manifest_url(config: AppConfig) -> str:
+    return config.update_manifest_url.strip() or DEFAULT_UPDATE_MANIFEST_URL
 
 
 class ConfigStore:

@@ -5,6 +5,7 @@ import subprocess
 import sys
 import threading
 import time
+import tkinter.messagebox as messagebox
 import webbrowser
 from pathlib import Path
 
@@ -129,14 +130,26 @@ class BuddyCompanionApp:
     def _check_updates(self, icon=None, item=None) -> None:
         info = self._update_checker.check(self._config)
         if info.error:
-            self._notify(f"Update check failed: {info.error}")
+            self._notify(self._update_checker.build_error_message(info.error))
             return
         if not info.available:
-            self._notify("You already have the latest companion version.")
+            self._notify(self._update_checker.build_up_to_date_message())
             return
-        self._notify(f"New version {info.latest_version} available.")
-        if info.download_url:
-            webbrowser.open(info.download_url)
+
+        self._notify(self._update_checker.build_available_message(info))
+        if not info.open_url:
+            return
+
+        should_open = True
+        try:
+            should_open = messagebox.askyesno(
+                "Buddy Companion Update",
+                self._update_checker.build_dialog_message(info),
+            )
+        except Exception:
+            pass
+        if should_open:
+            webbrowser.open(info.open_url)
 
     def _toggle_startup(self, icon=None, item=None) -> None:
         self._config.auto_start = not self._startup.is_enabled()

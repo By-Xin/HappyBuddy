@@ -16,7 +16,7 @@ class SettingsWindow:
         config = self._config_store.load()
         root = tk.Tk()
         root.title("Buddy Companion Settings")
-        root.geometry("440x430")
+        root.geometry("460x450")
         root.resizable(False, False)
 
         fields = {
@@ -42,7 +42,7 @@ class SettingsWindow:
             ("Serial Baud", "serial_baud"),
             ("BLE Device", "ble_device_name"),
             ("Poll Seconds", "poll_interval_seconds"),
-            ("Manifest URL", "update_manifest_url"),
+            ("Update Manifest URL", "update_manifest_url"),
         ]
 
         for row, (label, key) in enumerate(labels):
@@ -53,9 +53,15 @@ class SettingsWindow:
                 widget = ttk.Entry(frame, textvariable=fields[key], width=40)
             widget.grid(row=row, column=1, sticky="ew", pady=4)
 
-        ttk.Checkbutton(frame, text="Launch at startup", variable=auto_start).grid(row=len(labels), column=1, sticky="w", pady=(8, 12))
+        ttk.Label(
+            frame,
+            text="Leave blank to use the built-in stable update feed.",
+            wraplength=280,
+            justify="left",
+        ).grid(row=len(labels), column=1, sticky="w", pady=(8, 4))
+        ttk.Checkbutton(frame, text="Launch at startup", variable=auto_start).grid(row=len(labels) + 1, column=1, sticky="w", pady=(4, 12))
         button_row = ttk.Frame(frame)
-        button_row.grid(row=len(labels) + 1, column=0, columnspan=2, sticky="ew")
+        button_row.grid(row=len(labels) + 2, column=0, columnspan=2, sticky="ew")
 
         def build_config() -> AppConfig:
             return validate_config(
