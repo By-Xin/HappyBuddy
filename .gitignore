@@ -1,3 +1,8 @@
 node_modules/
 .happybuddy/
 *.log
+.venv-companion/
+__pycache__/
+*.pyc
+companion/dist/
+companion/build/

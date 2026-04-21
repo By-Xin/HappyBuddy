@@ -8,7 +8,11 @@
     "start": "node src/index.js",
     "dev": "node src/index.js",
     "install:claude-hooks": "node src/hooks/install.js",
-    "mock-device": "node scripts/mock-device.js"
+    "mock-device": "node scripts/mock-device.js",
+    "companion:bootstrap": "python -m venv .venv-companion && \".venv-companion\\Scripts\\python.exe\" -m pip install -r companion/requirements.txt",
+    "companion:start": "\".venv-companion\\Scripts\\python.exe\" companion/app/run_companion.py",
+    "companion:settings": "\".venv-companion\\Scripts\\python.exe\" companion/app/run_settings.py",
+    "companion:compile": "\".venv-companion\\Scripts\\python.exe\" -m compileall companion/app"
   },
   "dependencies": {
     "@serialport/parser-readline": "^12.0.0",
